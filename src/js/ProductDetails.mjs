@@ -1,7 +1,9 @@
 import { getLocalStorage, 
             setLocalStorage, 
-            renderCartItemsCount, 
-            getDiscountPercent, 
+            renderCartItemsCount,
+            animateCartIcon,
+            alertMessage,
+            getDiscountPercent,
             Breadcrumb,
             capitalizeFirstLetter 
         } from "./utils.mjs"
@@ -54,8 +56,11 @@ export default class ProductDetails {
         const message = isNewProduct
             ? "Product added to cart"
             : "One more has been added to your cart";
-        alert(message);
         renderCartItemsCount();
+        animateCartIcon();
+        // Non-blocking message (a native alert() would freeze the page and hide the animation)
+        document.querySelectorAll(".alert-item").forEach((item) => item.remove());
+        alertMessage(message, false);
     }
     
     renderProductDetails() {

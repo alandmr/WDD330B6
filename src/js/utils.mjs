@@ -116,6 +116,25 @@ export function renderCartItemsCount() {
     }
 }
 
+/** Animates the backpack icon in the header to give visual feedback
+ * when a product is added to the cart.
+ */
+export function animateCartIcon() {
+  const cartIcon = document.querySelector(".cart");
+  if (!cartIcon) return;
+
+  // Restart the animation if the user clicks "Add to Cart" several times in a row
+  cartIcon.classList.remove("cart-animate");
+  void cartIcon.offsetWidth; // force a reflow so the browser sees the class change
+  cartIcon.classList.add("cart-animate");
+
+  cartIcon.addEventListener(
+    "animationend",
+    () => cartIcon.classList.remove("cart-animate"),
+    { once: true },
+  );
+}
+
 export function alertMessage(message, scroll = true) {
   // create element to hold the alert
   const alert = document.createElement("div");

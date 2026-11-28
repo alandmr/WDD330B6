@@ -131,6 +131,57 @@ button {
   fill: gray;
 }
 
+/* Animate cart icon when a product is added */
+.cart-animate svg {
+  animation: cart-shake 0.6s ease-in-out;
+  transform-origin: 50% 100%;
+}
+
+.cart-animate .cart-cant-items {
+  animation: cart-count-pop 0.6s ease-out;
+}
+
+@keyframes cart-shake {
+  0% {
+    transform: rotate(0) scale(1);
+  }
+  20% {
+    transform: rotate(-15deg) scale(1.2);
+  }
+  40% {
+    transform: rotate(12deg) scale(1.2);
+  }
+  60% {
+    transform: rotate(-8deg) scale(1.1);
+  }
+  80% {
+    transform: rotate(4deg) scale(1.05);
+  }
+  100% {
+    transform: rotate(0) scale(1);
+  }
+}
+
+@keyframes cart-count-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.5);
+    background-color: var(--primary-color);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-animate svg,
+  .cart-animate .cart-cant-items {
+    animation: none;
+  }
+}
+
 /* End cart icon styles */
 
 .mission {
