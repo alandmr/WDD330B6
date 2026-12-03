@@ -1,6 +1,12 @@
 import ProductData from "./ProductData.mjs";
 import ProductList from "./ProductList.mjs";
-import { getParam, loadHeaderFooter, renderCartItemsCount, Breadcrumb, capitalizeFirstLetter } from "./utils.mjs";
+import {
+  getParam,
+  loadHeaderFooter,
+  renderCartItemsCount,
+  Breadcrumb,
+  capitalizeFirstLetter,
+} from "./utils.mjs";
 
 document.addEventListener("DOMContentLoaded", async () => {
   //loads header and footer elements dinamically
@@ -11,8 +17,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const products = await dataSource.getData(category);
   Breadcrumb([
     {
-      label: `${capitalizeFirstLetter(category)} → (${products.length} items)`
-    }
+      label: `${capitalizeFirstLetter(category)} → (${products.length} items)`,
+    },
   ]);
 
   await productList.init();
@@ -21,7 +27,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 const category = getParam("category");
 const categoryTitle = document.getElementById("category");
 categoryTitle.textContent = category;
-
 
 const dataSource = new ProductData(category);
 

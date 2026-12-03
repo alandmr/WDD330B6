@@ -1,5 +1,9 @@
 import CheckoutProcess from "./CheckoutProcess.mjs";
-import { loadHeaderFooter, renderCartItemsCount, alertMessage } from "./utils.mjs";
+import {
+  loadHeaderFooter,
+  renderCartItemsCount,
+  alertMessage,
+} from "./utils.mjs";
 
 function isNotEmpty(value) {
   return value.trim() !== "";
@@ -77,52 +81,54 @@ document.querySelector("#checkout-btn").addEventListener("click", (e) => {
 
   const errors = [];
 
-    if (!isNotEmpty(document.querySelector("#fname").value)) {
-        errors.push("First Name is required");
-    }
+  if (!isNotEmpty(document.querySelector("#fname").value)) {
+    errors.push("First Name is required");
+  }
 
-    if (!isNotEmpty(document.querySelector("#lname").value)) {
-        errors.push("Last Name is required");
-    }
+  if (!isNotEmpty(document.querySelector("#lname").value)) {
+    errors.push("Last Name is required");
+  }
 
-    if (!isNotEmpty(document.querySelector("#street").value)) {
-        errors.push("Street Address is required");
-    }
+  if (!isNotEmpty(document.querySelector("#street").value)) {
+    errors.push("Street Address is required");
+  }
 
-    if (!isNotEmpty(document.querySelector("#city").value)) {
-        errors.push("City is required");
-    }
+  if (!isNotEmpty(document.querySelector("#city").value)) {
+    errors.push("City is required");
+  }
 
-    if (!isNotEmpty(document.querySelector("#state").value)) {
-        errors.push("State is required");
-    }
+  if (!isNotEmpty(document.querySelector("#state").value)) {
+    errors.push("State is required");
+  }
 
-    if (!isValidZip(document.querySelector("#zip").value)) {
-        errors.push("ZIP Code must contain 5 digits");
-    }
+  if (!isValidZip(document.querySelector("#zip").value)) {
+    errors.push("ZIP Code must contain 5 digits");
+  }
 
-    if (!isValidCardNumber(document.querySelector("#cardNumber").value)) {
-        errors.push("The length of the card number must be 16 digits and for this demo, the card number must be 1234123412341234");
-    }
+  if (!isValidCardNumber(document.querySelector("#cardNumber").value)) {
+    errors.push(
+      "The length of the card number must be 16 digits and for this demo, the card number must be 1234123412341234",
+    );
+  }
 
-    if (!isValidExpiration(document.querySelector("#expiration").value)) {
-        errors.push("Expiration date must be MM/YY and cannot be in the past");
-    }
+  if (!isValidExpiration(document.querySelector("#expiration").value)) {
+    errors.push("Expiration date must be MM/YY and cannot be in the past");
+  }
 
-    if (!isValidSecurityCode(document.querySelector("#code").value)) {
-        errors.push("Invalid Security Code");
-    }
+  if (!isValidSecurityCode(document.querySelector("#code").value)) {
+    errors.push("Invalid Security Code");
+  }
 
-    if (errors.length > 0) {
-        errors.forEach((error) => alertMessage(error, false));
+  if (errors.length > 0) {
+    errors.forEach((error) => alertMessage(error, false));
 
     window.scrollTo({
-        top: 0,
-        behavior: "smooth",
+      top: 0,
+      behavior: "smooth",
     });
 
     return;
-    }
+  }
 
   order.checkout();
 });

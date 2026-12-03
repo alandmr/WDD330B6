@@ -39,12 +39,15 @@ export default class ProductList {
     this.dataSource = dataSource;
     this.listElement = listElement;
     this.products = [];
+    this.originalList = [];
   }
 
   async init() {
     const list = await this.dataSource.getData(this.category);
+    this.originalList = list;
     this.renderList(list);
     this.initQuickView();
+    this.initSort();
   }
 
   renderList(list) {
@@ -56,6 +59,37 @@ export default class ProductList {
       "afterbegin",
       true
     );
+  }
+
+  // sort the products by the option the user picked, then show them again
+  sortProducts(sortBy) {
+    const sorted = [...this.originalList];
+
+    switch (sortBy) {
+      case "name-asc":
+        sorted.sort((a, b) => a.Name.localeCompare(b.Name));
+        break;
+      case "name-desc":
+        sorted.sort((a, b) => b.Name.localeCompare(a.Name));
+        break;
+      case "price-asc":
+        sorted.sort((a, b) => a.FinalPrice - b.FinalPrice);
+        break;
+      case "price-desc":
+        sorted.sort((a, b) => b.FinalPrice - a.FinalPrice);
+        break;
+    }
+
+    this.renderList(sorted);
+  }
+
+  // listen for changes on the "Sort by" dropdown
+  initSort() {
+    const select = document.querySelector("#sort-select");
+    if (!select) return;
+    select.addEventListener("change", (event) => {
+      this.sortProducts(event.target.value);
+    });
   }
 
   initQuickView() {
