@@ -682,20 +682,20 @@ footer {
   border-top: none;
 }
 
-.close-alert {    
+.close-alert {
   background: none;
   border: none;
   cursor: pointer;
   font-size: 1.2rem;
   color: inherit;
-  margin:inherit;
+  margin: inherit;
 }
 
 /* Styles for breadcrumb navigation */
 
 .breadcrumb {
   padding: 0.75rem 1rem;
-  background-color: #f4f4f4;  
+  background-color: #f4f4f4;
 }
 
 .breadcrumb ul {
@@ -705,19 +705,17 @@ footer {
   gap: 0.5rem;
   margin: 0;
   padding: 0;
-  
 }
 
 .breadcrumb li {
   display: flex;
   align-items: center;
-  
 }
 
 .breadcrumb li:not(:last-child)::after {
   /* content: ">"; */
   margin-left: 0.5rem;
-  color: #666;  
+  color: #666;
 }
 
 .breadcrumb a {
@@ -753,4 +751,20 @@ footer {
 footer {
   font-size: var(--small-font);
   padding: 1em;
+}
+
+.sort-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+
+.sort-bar label {
+  font-weight: bold;
+}
+
+.sort-bar select {
+  padding: 0.4rem 0.6rem;
+  font-size: 1rem;
 }
