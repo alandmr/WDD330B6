@@ -1,9 +1,13 @@
-import { getDiscountPercent, renderListWithTemplate } from "./utils.mjs";
+import { getDiscountPercent, renderListWithTemplate, renderWithTemplate } from "./utils.mjs";
 
 function discountBadge(product) {
   const percent = getDiscountPercent(product);
   if(!percent) return "";
   return `<span class="discount-badge">${percent}% off</span>`;
+}
+
+function emptyProductCartTemplate (){
+  return `<p>No results</p>`
 }
 
 function productCartTemplate(product) {
@@ -42,8 +46,11 @@ export default class ProductList {
     this.originalList = [];
   }
 
-  async init() {
-    const list = await this.dataSource.getData(this.category);
+  async init(searchFunc) {
+    let list = await this.dataSource.getData(this.category);
+    if (searchFunc) {
+      list = searchFunc(list);
+    }
     this.originalList = list;
     this.renderList(list);
     this.initQuickView();
@@ -52,6 +59,14 @@ export default class ProductList {
 
   renderList(list) {
     this.products = list;
+
+    //when the list is empty the list renders a text saying "No results"
+    //instead of leave the word loading...
+    if (list.length === 0) {
+      renderWithTemplate(emptyProductCartTemplate(), this.listElement);
+      return;
+    }
+
     renderListWithTemplate(
       productCartTemplate,
       this.listElement,

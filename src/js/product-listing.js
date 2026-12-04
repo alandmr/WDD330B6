@@ -1,6 +1,6 @@
 import ProductData from "./ProductData.mjs";
 import ProductList from "./ProductList.mjs";
-import { setUpSearch } from "./search";
+import { setUpSearch, useSearch } from "./search";
 import {
   getParam,
   loadHeaderFooter,
@@ -22,15 +22,19 @@ document.addEventListener("DOMContentLoaded", async () => {
       label: `${capitalizeFirstLetter(category)} → (${products.length} items)`,
     },
   ]);
+  const productName = getParam("name");
 
-  await productList.init();
+  if (productName) {
+    await productList.init((list) => useSearch(productName, list));
+  } else {
+    await productList.init();
+  }
 });
 
 const category = getParam("category");
 const categoryTitle = document.getElementById("category");
 categoryTitle.textContent = category;
 
-const dataSource = new ProductData(category);
-
 const element = document.querySelector(".product-list");
+const dataSource = new ProductData(category);
 const productList = new ProductList(category, dataSource, element);

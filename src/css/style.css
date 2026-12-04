@@ -827,3 +827,7 @@ dialog.search-dialog[open] > form {
     font-size: 16px;
   }
 }
+
+#search-title{
+  margin-bottom: 20px;
+}

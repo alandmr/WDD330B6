@@ -28,3 +28,16 @@ export function setUpSearch() {
   searchIcon.addEventListener("click", () => searchDialog.showModal());
   closeIcon.addEventListener("click", () => searchDialog.close());
 }
+
+export function useSearch(productName, list) {
+  const searchTitle = document.querySelector("#search-title span");
+  searchTitle.textContent = productName;
+  document.querySelector("#search-title").classList.remove("hide");
+
+  const searchResult = list.filter(product =>
+    product.Name.toLowerCase().includes(productName) ||
+    product.Brand.Name.toLowerCase().includes(productName)
+  );
+
+  return searchResult;
+}
