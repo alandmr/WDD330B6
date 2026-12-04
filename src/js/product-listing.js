@@ -1,5 +1,6 @@
 import ProductData from "./ProductData.mjs";
 import ProductList from "./ProductList.mjs";
+import { setUpSearch } from "./search";
 import {
   getParam,
   loadHeaderFooter,
@@ -11,6 +12,7 @@ import {
 document.addEventListener("DOMContentLoaded", async () => {
   //loads header and footer elements dinamically
   await loadHeaderFooter();
+  setUpSearch();
   //renders the number of items in the cart
   renderCartItemsCount();
 
