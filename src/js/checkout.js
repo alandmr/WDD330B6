@@ -1,4 +1,5 @@
 import CheckoutProcess from "./CheckoutProcess.mjs";
+import { setUpSearch } from "./search";
 import {
   loadHeaderFooter,
   renderCartItemsCount,
@@ -132,3 +133,5 @@ document.querySelector("#checkout-btn").addEventListener("click", (e) => {
 
   order.checkout();
 });
+
+setUpSearch();
